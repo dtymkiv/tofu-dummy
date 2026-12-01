@@ -20,7 +20,7 @@ data "external" "plan_sleep" {
 }
 
 resource "terraform_data" "demo" {
-  input = "v2"
+  input = "v3"
 
   provisioner "local-exec" {
     command = "sleep ${var.apply_sleep}"
