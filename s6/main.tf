@@ -27,3 +27,11 @@ output "instances" {
 output "fleet" {
   value = [for i in range(100) : { name = "node-${i}", ami = "ami-v1" }]
 }
+
+# Execution log tail: many short creates, so the plan log is long but each line is short.
+resource "terraform_data" "tail" {
+  count = 3000
+  input = "v1"
+}
+
+# demo: collapsed comment without a duplicated heading
