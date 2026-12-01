@@ -27,3 +27,9 @@ output "instances" {
 output "fleet" {
   value = [for i in range(100) : { name = "node-${i}", ami = "ami-v1" }]
 }
+
+# Gate: the addresses alone (~310 KB) outgrow GitHub's 262,144-byte comment limit.
+resource "terraform_data" "gate" {
+  for_each = toset([for i in range(300) : format("%03d-%s", i, local.pad)])
+  input    = "v1"
+}
