@@ -33,3 +33,5 @@ resource "terraform_data" "tail" {
   count = 3000
   input = "v1"
 }
+
+# demo: collapsed comment without a duplicated heading
