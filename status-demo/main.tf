@@ -33,3 +33,11 @@ resource "terraform_data" "demo" {
     }
   }
 }
+
+resource "terraform_data" "extra" {
+  input = "added by the PR"
+}
+
+output "demo_input" {
+  value = terraform_data.demo.input
+}
