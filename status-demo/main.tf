@@ -20,7 +20,7 @@ data "external" "plan_sleep" {
 }
 
 resource "terraform_data" "demo" {
-  input = "v1"
+  input = "v4"
 
   provisioner "local-exec" {
     command = "sleep ${var.apply_sleep}"
@@ -32,4 +32,12 @@ resource "terraform_data" "demo" {
       error_message = "Fails on purpose to show a failed run."
     }
   }
+}
+
+resource "terraform_data" "extra" {
+  input = "added by the PR"
+}
+
+output "demo_input" {
+  value = terraform_data.demo.input
 }
