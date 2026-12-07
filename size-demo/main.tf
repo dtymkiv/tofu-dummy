@@ -10,6 +10,6 @@ resource "terraform_data" "kept" {
 }
 
 resource "terraform_data" "updated" {
-  count = 8
+  count = 1000
   input = "v3"
 }
