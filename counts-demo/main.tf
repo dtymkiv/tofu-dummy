@@ -1,4 +1,4 @@
-# Change-count demo, PR state.
+# Change-count demo, PR state (rev 2).
 # Against base: 5 create, 4 update in place, 3 replace, 2 delete.
 
 resource "terraform_data" "upd" {
