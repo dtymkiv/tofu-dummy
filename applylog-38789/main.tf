@@ -3,9 +3,19 @@ resource "terraform_data" "keep" {
 }
 
 resource "terraform_data" "to_update" {
-  input = "v1"
+  input = "v2"
 }
 
-resource "terraform_data" "to_delete" {
-  count = 2
+resource "terraform_data" "slow" {
+  provisioner "local-exec" {
+    command = "sleep 25"
+  }
+}
+
+resource "terraform_data" "added" {
+  count = 3
+}
+
+output "updated_value" {
+  value = terraform_data.to_update.output
 }
