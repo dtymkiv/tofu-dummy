@@ -19,3 +19,5 @@ resource "terraform_data" "added" {
 output "updated_value" {
   value = terraform_data.to_update.output
 }
+
+# retrigger
