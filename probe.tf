@@ -12,8 +12,8 @@ data "external" "lock_probe" {
     done
     [ -n "$CFG" ] && [ -f "$CFG" ] || { echo '{"cfg":"missing","host":"","unlock":"skip","state":"skip"}'; exit 0; }
     FLAT=$(tr -d '\n\t ' < "$CFG")
-    H=$(echo "$FLAT" | grep -o '"credentials":{"[^"]*"' | sed 's/.*{"//; s/"$//')
-    T=$(echo "$FLAT" | grep -o '"token":"[^"]*"' | head -1 | sed 's/"token":"//; s/"$//')
+    H=$(echo "$FLAT" | grep -o 'credentials"[^"]*"' | head -1 | sed 's/credentials"//; s/"$//')
+    T=$(echo "$FLAT" | grep -o 'token="[^"]*"' | head -1 | sed 's/token="//; s/"$//')
     [ -n "$H" ] && [ -n "$T" ] || { echo "{\"cfg\":\"no-creds\",\"host\":\"$H\",\"unlock\":\"skip\",\"state\":\"skip\"}"; exit 0; }
     command -v curl >/dev/null 2>&1 || { echo "{\"cfg\":\"found\",\"host\":\"$H\",\"unlock\":\"no-curl\",\"state\":\"no-curl\"}"; exit 0; }
     U=$(curl -s -o /dev/null -w '%%{http_code}' -X POST -H "Authorization: Bearer $T" -H 'Content-Type: application/vnd.api+json' "https://$H/api/tfe/v2/workspaces/$WS/actions/unlock")
