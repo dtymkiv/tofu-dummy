@@ -10,6 +10,7 @@ resource "terraform_data" "config" {
   input = "config-${var.release}"
 }
 
-resource "terraform_data" "legacy" {
-  input = "legacy"
+resource "terraform_data" "worker" {
+  count = 5
+  input = "worker-${count.index}"
 }
